@@ -1,0 +1,228 @@
+{
+	"compiler": {
+		"version": "0.8.34+commit.80d5c536"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "totalRecipients",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "totalAmount",
+						"type": "uint256"
+					}
+				],
+				"name": "BatchBNBTransferred",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "token",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "totalRecipients",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "totalAmount",
+						"type": "uint256"
+					}
+				],
+				"name": "BatchTokenTransferred",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "token",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "EmergencyWithdraw",
+				"type": "event"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address payable[]",
+						"name": "recipients",
+						"type": "address[]"
+					},
+					{
+						"internalType": "uint256[]",
+						"name": "amounts",
+						"type": "uint256[]"
+					}
+				],
+				"name": "batchTransferBNB",
+				"outputs": [],
+				"stateMutability": "payable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "token",
+						"type": "address"
+					},
+					{
+						"internalType": "address[]",
+						"name": "recipients",
+						"type": "address[]"
+					},
+					{
+						"internalType": "uint256[]",
+						"name": "amounts",
+						"type": "uint256[]"
+					}
+				],
+				"name": "batchTransferToken",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "token",
+						"type": "address"
+					}
+				],
+				"name": "emergencyWithdraw",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "owner",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "newOwner",
+						"type": "address"
+					}
+				],
+				"name": "transferOwnership",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"stateMutability": "payable",
+				"type": "receive"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {
+				"batchTransferBNB(address[],uint256[])": {
+					"details": "调用时需在 value 中传入足够的 BNB 总额"
+				},
+				"batchTransferToken(address,address[],uint256[])": {
+					"details": "要求用户必须先对本合约地址进行 approve 授权",
+					"params": {
+						"amounts": "对应的金额数组 (单位取决于代币精度，通常为 10^18)",
+						"recipients": "接收者地址数组",
+						"token": "代币合约地址 (测试网 USDT: 0x337610d27c682E347C9cD60BD4b3b107C9d34dDd)"
+					}
+				},
+				"emergencyWithdraw(address)": {
+					"params": {
+						"token": "若提取 BNB 请传 0x0000000000000000000000000000000000000000"
+					}
+				}
+			},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {
+				"batchTransferBNB(address[],uint256[])": {
+					"notice": "批量转账原生 BNB"
+				},
+				"batchTransferToken(address,address[],uint256[])": {
+					"notice": "批量转账 USDT 或其他 ERC20 代币 (授权模式)"
+				},
+				"emergencyWithdraw(address)": {
+					"notice": "应急功能：提取合约里可能误入的代币或 BNB"
+				},
+				"transferOwnership(address)": {
+					"notice": "修改管理员地址"
+				}
+			},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"contracts/SuperBatcher.sol": "SuperBatcher"
+		},
+		"evmVersion": "osaka",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"contracts/SuperBatcher.sol": {
+			"keccak256": "0x727bc76b10eaf8450690046a1fcf030422e8b1de99e1def2f88ec4af9f6221d0",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://1bb0e4717c22d65a91dbd92d4db81fd3ea6f396d3c8c06d40437d7fe84775339",
+				"dweb:/ipfs/QmfMNGjbie37ZV262Cj2k2dwyeX9wp3jxCLbz9S6DYykPj"
+			]
+		}
+	},
+	"version": 1
+}
